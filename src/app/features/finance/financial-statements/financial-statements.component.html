@@ -1,0 +1,130 @@
+<div class="fs-page">
+  <!-- HEADER -->
+  <header class="fs-header">
+    <div class="fs-header-row">
+      <h2 class="fs-title">Transactions</h2>
+
+      <div class="fs-year">
+        <span class="fs-year-label">YEAR</span>
+
+        <select
+          class="fs-year-dropdown"
+          [(ngModel)]="selectedYear"
+          (ngModelChange)="onYearSelected()"
+        >
+          @for (y of yearList; track y) {
+            <option [ngValue]="y">{{ y.name }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIST (ONLY THIS SCROLLS) -->
+  <section class="fs-list" *ngIf="financialStatementAccounts?.length; else empty">
+  <div class="container-fluid p-0">
+    <div class="row g-3">
+      @for (p of financialStatementAccounts; track p.accountId) {
+        <div class="col-12 col-md-6 col-lg-4">
+          <!-- ✅ Swipe wrapper -->
+          <div class="swipe-item"
+               (pointerdown)="onPointerDown($event, p.accountId)"
+               (pointermove)="onPointerMove($event, p.accountId)"
+               (pointerup)="onPointerUp($event, p.accountId)"
+               (pointercancel)="onPointerUp($event, p.accountId)">
+
+            <!-- ✅ Right-side action (revealed on swipe) -->
+            <button
+              type="button"
+              class="swipe-action"
+              (click)="deletePeriod(p, $event)"
+              aria-label="Delete period"
+            >
+              Delete
+            </button>
+
+            <!-- ✅ Card that slides -->
+            <div class="fs-card h-100 swipe-card"
+                 [class.swipe-open]="isSwipeOpen(p.accountId)"
+                 (click)="openAccount(p)">
+
+              <!-- ✅ Desktop hover delete icon -->
+              <button
+                type="button"
+                class="card-delete"
+                (click)="deletePeriod(p, $event)"
+                aria-label="Delete period"
+                title="Delete"
+              >
+                <!-- simple trash icon (black/white) -->
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 3h6l1 2h4v2H4V5h4l1-2zm1 6h2v9h-2V9zm4 0h2v9h-2V9zM7 9h2v9H7V9z"/>
+                </svg>
+              </button>
+
+              <div class="fs-card-title">{{ p.accountName }}</div>
+              <div class="fs-card-sub">
+                {{ p.startDate | date:'yyyy-MM-dd' }} - {{ p.endDate | date:'yyyy-MM-dd' }}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+
+  <ng-template #empty>
+    <section class="fs-list fs-empty">
+      <p>No periods found.</p>
+    </section>
+  </ng-template>
+
+  <!-- STICKY FOOTER -->
+  <footer class="fs-footer">
+    <button class="fs-primary-btn" type="button" (click)="openAddModal()">
+      Add new
+    </button>
+  </footer>
+
+  <!-- MODAL -->
+  <app-modal
+    [open]="isAddModalOpen"
+    title="Create new period"
+    (close)="closeAddModal()"
+    (confirm)="savePeriod()"
+    confirmText="Create"
+    cancelText="Cancel"
+  >
+    <div class="modal-body">
+      <div class="modal-grid">
+        <label class="modal-label" for="name">Name</label>
+        <input
+          id="name"
+          class="modal-input"
+          type="text"
+          [(ngModel)]="newFinancialStatementAccounts.accountName"
+          placeholder="Period name"
+        />
+
+        <label class="modal-label" for="startDate">Start date</label>
+        <input
+          id="startDate"
+          class="modal-input"
+          type="date"
+          [(ngModel)]="newFinancialStatementAccounts.startDate"
+        />
+
+        <label class="modal-label" for="endDate">End date</label>
+        <input
+          id="endDate"
+          class="modal-input"
+          type="date"
+          [(ngModel)]="newFinancialStatementAccounts.endDate"
+        />
+      </div>
+    </div>
+  </app-modal>
+</div>

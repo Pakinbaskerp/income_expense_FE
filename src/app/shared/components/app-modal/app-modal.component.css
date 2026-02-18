@@ -1,0 +1,62 @@
+/* ===== Modal Overlay ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* ===== Modal Card ===== */
+.modal-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px 28px;
+  min-width: 420px;
+  max-width: 520px;
+
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+
+  border: 1.5px solid #111827;
+}
+
+/* ===== Title ===== */
+.modal-title {
+  margin: 0 0 18px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* ===== Footer buttons ===== */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-actions button {
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1.5px solid #111827;
+  background: #ffffff;
+}
+
+.modal-actions .btn-primary {
+  background: #111827;
+  color: #ffffff;
+}
+
+.modal-actions .btn-primary:hover {
+  background: #1f2937;
+}
+
+.modal-actions .btn-secondary:hover {
+  background: #f3f4f6;
+}

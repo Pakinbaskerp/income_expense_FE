@@ -1,0 +1,240 @@
+/* ===== Page Container ===== */
+.fs-page {
+  height: 100vh;
+  padding: 20px;
+  border: 2px solid #1e1e1e;
+  border-radius: 14px;
+  background: #ffffff;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+}
+
+/* ===== Main Content ===== */
+.fs-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+}
+
+/* ===== Summary Section ===== */
+.fs-summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 4px;
+  flex-shrink: 0;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.summary-item .label {
+  font-weight: 600;
+}
+
+.summary-item .value {
+  min-width: 32px;
+  font-weight: 500;
+}
+
+/* ===== Card Wrapper ===== */
+.fs-card {
+  flex: 1;
+  border: 2px solid #1e1e1e;
+  border-radius: 16px;
+  padding: 14px;
+  overflow: auto;
+}
+
+/* ===== Table ===== */
+.fs-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.fs-table th,
+.fs-table td {
+  border: 1.5px solid #1e1e1e;
+  padding: 10px 12px;
+  height: 42px;
+  font-size: 14px;
+}
+
+.fs-table th {
+  background: #fafafa;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* ===== Column Alignment ===== */
+.fs-table .right {
+  text-align: right;
+}
+
+/* ===== Column Widths (wireframe match) ===== */
+.fs-table th:nth-child(1),
+.fs-table td:nth-child(1) {
+  width: 38%;
+}
+
+.fs-table th:nth-child(2),
+.fs-table td:nth-child(2) {
+  width: 18%;
+}
+
+.fs-table th:nth-child(3),
+.fs-table td:nth-child(3) {
+  width: 26%;
+}
+
+.fs-table th:nth-child(4),
+.fs-table td:nth-child(4) {
+  width: 18%;
+}
+
+/* ===== Empty Row Look ===== */
+.fs-table tbody tr td {
+  background: #ffffff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .fs-summary {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .summary-item {
+    font-size: 15px;
+  }
+
+  .fs-card {
+    padding: 10px;
+  }
+}
+.fs-scroll-area {
+  flex: 1; /* takes remaining height */
+  overflow-y: auto; /* 🔥 vertical scroll */
+  padding-right: 6px; /* avoid scrollbar overlap */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Optional: smooth scroll */
+.fs-scroll-area {
+  scroll-behavior: smooth;
+}
+
+/* ===== Keep table card height auto ===== */
+.fs-card {
+  border: 2px solid #1e1e1e;
+  border-radius: 16px;
+  padding: 14px;
+  background: #fff;
+}
+
+/* Summary bar layout */
+.fs-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 4px;
+}
+
+/* push buttons to right */
+.summary-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* common button base */
+.summary-actions button {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.05s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+  user-select: none;
+}
+
+/* Outline button */
+.btn-outline {
+  border: 1.5px solid #1e1e1e;
+  background: #ffffff;
+  color: #1e1e1e;
+}
+
+.btn-outline:hover {
+  background: #f5f5f5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.btn-outline:active {
+  transform: translateY(1px);
+}
+
+/* Primary button */
+.btn-primary {
+  border: 1.5px solid #1e1e1e;
+  background: #1e1e1e;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #111;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Optional: make Add Row a bit wider */
+.summary-actions .btn-outline:first-child {
+  padding: 0 16px;
+}
+
+.fs-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0; /* 🔥 important for inner scroll */
+}
+
+/* ✅ sticky summary bar */
+.fs-summary-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  padding: 10px 4px;
+  border-bottom: 1px solid #d1d1d1;
+}
+
+/* ✅ scroll only table area */
+.fs-table-area {
+  flex: 1;
+  min-height: 0;         /* 🔥 important */
+  overflow-y: auto;       /* ✅ only rows scroll */
+  padding-right: 6px;
+}

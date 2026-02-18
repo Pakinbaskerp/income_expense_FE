@@ -1,0 +1,103 @@
+<section class="fs-card">
+  <table class="fs-table">
+    <thead>
+      <tr>
+        <th *ngFor="let col of columns" [class.right]="col.align === 'right'">
+          {{ col.header }}
+        </th>
+
+        <th class="actions-col" *ngIf="mode === 'edit' && showDelete">Actions</th>
+
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let row of displayRows; trackBy: trackByIndex">
+        <td *ngFor="let col of columns" [class.right]="col.align === 'right'">
+
+          <!-- ✅ EDIT MODE ONLY -->
+          <ng-container *ngIf="mode === 'edit'; else viewCell">
+
+            <input
+              *ngIf="!col.type || col.type === 'text'"
+              type="text"
+              [(ngModel)]="row[col.field]"
+              (ngModelChange)="onCellChange()"
+            />
+
+            <input
+              *ngIf="col.type === 'number'"
+              type="number"
+              [(ngModel)]="row[col.field]"
+              (ngModelChange)="onCellChange()"
+            />
+
+            <select
+              *ngIf="col.type === 'select'"
+              [(ngModel)]="row[col.field]"
+              (ngModelChange)="onCellChange()"
+            >
+              <option value="">Select</option>
+              <option *ngFor="let opt of col.options" [value]="opt">
+                {{ opt }}
+              </option>
+            </select>
+
+          </ng-container>
+
+          <!-- ✅ VIEW MODE ONLY -->
+          <ng-template #viewCell>
+            <ng-container *ngIf="col.type === 'number'; else textView">
+              {{ (row[col.field] ?? 0) | number:'1.2-2' }}
+            </ng-container>
+
+            <ng-template #textView>
+              {{ row[col.field] ?? '' }}
+            </ng-template>
+          </ng-template>
+
+        </td>
+
+        <!-- ✅ Delete button -->
+        <td class="actions-col" *ngIf="mode === 'edit' && showDelete">
+          <button
+            type="button"
+            class="trash-btn"
+            [class.animating]="isDeleting(row)"
+            [disabled]="isDeleting(row)"
+            (click)="requestDelete(row)"
+            aria-label="Delete row"
+          >
+            <svg class="trash-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <g class="lid">
+                <rect x="18" y="16" width="28" height="6" rx="2"></rect>
+                <rect x="26" y="12" width="12" height="4" rx="2"></rect>
+              </g>
+
+              <g class="bin">
+                <rect x="20" y="22" width="24" height="30" rx="3"></rect>
+                <rect x="26" y="28" width="2.8" height="18" rx="1.4"></rect>
+                <rect x="31" y="28" width="2.8" height="18" rx="1.4"></rect>
+                <rect x="36" y="28" width="2.8" height="18" rx="1.4"></rect>
+              </g>
+            </svg>
+          </button>
+        </td>
+
+      </tr>
+    </tbody>
+
+    <tfoot *ngIf="mode === 'edit' && showAddRow">
+      <tr>
+        <!-- ✅ fix colspan because we added Actions column -->
+        <td [attr.colspan]="columns.length + (mode === 'edit' && showDelete ? 1 : 0)" class="table-actions">
+
+          <button type="button" class="btn-outline" (click)="addRow.emit()">
+            + Add Row
+          </button>
+        </td>
+      </tr>
+    </tfoot>
+
+  </table>
+</section>

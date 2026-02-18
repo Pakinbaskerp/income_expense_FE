@@ -1,0 +1,96 @@
+<div class="accounts-page">
+  <!-- HEADER (fixed) -->
+  <header class="accounts-header">
+    <h2>Account List :</h2>
+  </header>
+
+  <section
+  class="accounts-list-wrapper"
+  *ngIf="accountDto && accountDto.length; else noAccounts"
+>
+  <div class="row g-3">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let acc of accountDto">
+      <div class="account-card h-100">
+        <div class="account-card-main">
+          <div class="account-name">{{ acc.accountName }}</div>
+
+          <div class="account-amount">
+            {{ acc.balance | currency: 'USD' : 'symbol' : '1.2-2' }}
+          </div>
+        </div>
+
+        <div class="account-card-bottom">
+          <mat-slide-toggle
+            [checked]="acc.isCalculated"
+            (change)="onToggleInclude(acc, $event.checked!)"
+            class="calc-toggle"
+          >
+            don't add for calculate
+          </mat-slide-toggle>
+
+          <button mat-button color="warn" class="delete-btn" (click)="onDelete(acc)">
+            delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <ng-template #noAccounts>
+    <section class="accounts-list-wrapper empty-state">
+      <p>No accounts found.</p>
+    </section>
+  </ng-template>
+
+  <!-- FOOTER -->
+  <footer class="accounts-footer">
+    <button mat-raised-button color="primary" class="add-btn" (click)="openAddAccountModal()">
+      Add Acc
+    </button>
+
+    <div class="footer-spacer"></div>
+
+    <div class="total-label">Total</div>
+    <div class="total-value">
+      {{ total | currency: 'USD' : 'symbol' : '1.2-2' }}
+    </div>
+  </footer>
+
+  <!-- ✅ APP MODAL -->
+ <app-modal
+  [open]="isAddAccountOpen"
+  title="Add Account"
+  (close)="closeAddAccountModal()"
+  (confirm)="saveAccountFromModal()"
+>
+  <div class="modal-body">
+    <div class="modal-grid">
+      <label class="modal-label">Account name</label>
+      <input
+        class="modal-input"
+        type="text"
+        [(ngModel)]="newAccount.accountName"
+        placeholder="Account name"
+      />
+
+      <label class="modal-label">Balance</label>
+      <input
+        class="modal-input"
+        type="number"
+        [(ngModel)]="newAccount.balance"
+        placeholder="0"
+      />
+
+      <label class="modal-label">Countable</label>
+      <input
+        class="modal-check"
+        type="checkbox"
+        [(ngModel)]="newAccount.isCountable"
+      />
+    </div>
+  </div>
+</app-modal>
+
+</div>

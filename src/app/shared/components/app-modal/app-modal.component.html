@@ -1,0 +1,14 @@
+@if (open) {
+  <div class="modal-overlay" (click)="onClose()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <h3 class="modal-title">{{ title }}</h3>
+
+      <ng-content></ng-content>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" (click)="onClose()">Cancel</button>
+        <button class="btn-primary" (click)="onConfirm()">Create</button>
+      </div>
+    </div>
+  </div>
+}

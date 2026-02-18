@@ -1,0 +1,31 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Login</h2>
+
+    <form #form="ngForm" (ngSubmit)="onLogin(form)">
+      <div class="form-control">
+        <label>Email</label>
+        <input type="email" name="email" required [(ngModel)]="email" #emailModel="ngModel" />
+      </div>
+
+      <div class="form-control">
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          required
+          [(ngModel)]="password"
+          #passwordModel="ngModel"
+        />
+      </div>
+
+      <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+  </div>
+</div>

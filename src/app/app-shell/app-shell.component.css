@@ -1,0 +1,134 @@
+/* =========================
+   PAGE LAYOUT
+   ========================= */
+:host {
+  display: block;
+  height: 100vh;
+}
+
+/* Top navbar height assumed 56px */
+.main-content {
+  height: calc(100vh - 56px);
+  overflow: auto;
+  background: #f9fafb;
+
+  /* ✅ hide scrollbar but keep scroll */
+  scrollbar-width: none;       /* firefox */
+  -ms-overflow-style: none;    /* IE/Edge old */
+}
+.main-content::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* =========================
+   TOP BAR (Navbar)
+   ========================= */
+.navbar {
+  height: 56px;
+}
+
+.navbar .btn {
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.navbar .fw-bold {
+  font-weight: 600 !important;
+  letter-spacing: -0.2px;
+  color: #111827;
+}
+
+/* =========================
+   OFFCANVAS SIDEBAR
+   ========================= */
+.offcanvas.offcanvas-start {
+  width: 320px;                     /* clean width */
+  border-right: 1px solid #e5e7eb;
+}
+
+/* header */
+.offcanvas-header {
+  padding: 18px 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.offcanvas-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: #111827;
+}
+
+/* body */
+.offcanvas-body {
+  padding: 10px 10px !important;
+}
+
+/* =========================
+   MENU LIST (list-group)
+   ========================= */
+.list-group {
+  gap: 6px;
+}
+
+/* remove default list-group borders */
+.list-group-flush > .list-group-item {
+  border: 0 !important;
+}
+
+/* each item */
+.list-group-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 12px;
+  border-radius: 12px;
+
+  background: transparent;
+  color: #111827;
+
+  font-size: 0.98rem;
+  font-weight: 500;
+
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+/* hover */
+.list-group-item:hover {
+  background: #f3f4f6;
+}
+
+/* active (like screenshot, blue highlight) */
+.list-group-item.active {
+  background: #858585 !important; /* bootstrap primary blue */
+  color: #fff !important;
+}
+
+/* active hover */
+.list-group-item.active:hover {
+  background: #a5a5a5 !important;
+}
+
+/* optional: icon alignment look */
+.list-group-item::first-letter {
+  font-size: 1.05rem;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 576px) {
+  .offcanvas.offcanvas-start {
+    width: 85vw;
+  }
+
+  .offcanvas-body {
+    padding: 8px !important;
+  }
+
+  .list-group-item {
+    padding: 12px 10px;
+  }
+}

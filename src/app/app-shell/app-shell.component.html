@@ -1,0 +1,86 @@
+<!-- TOP BAR -->
+<nav class="navbar bg-white border-bottom px-3">
+  <!-- icon button to open -->
+  <button
+    class="btn btn-outline-dark"
+    type="button"
+    data-bs-toggle="offcanvas"
+    data-bs-target="#sidebar"
+    aria-controls="sidebar"
+  >
+    ☰
+  </button>
+
+  <span class="ms-3 fw-bold">FinTrack</span>
+</nav>
+
+<!-- OFFCANVAS SIDEBAR -->
+<div
+  class="offcanvas offcanvas-start"
+  tabindex="-1"
+  id="sidebar"
+  aria-labelledby="sidebarLabel"
+>
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="sidebarLabel">Menu</h5>
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+
+  <div class="offcanvas-body p-0">
+    <div class="list-group list-group-flush">
+      <a
+        class="list-group-item list-group-item-action"
+        routerLink="/personal"
+        routerLinkActive="active"
+        (click)="closeSidebar()"
+      >
+        👤 Profile
+      </a>
+
+      <a
+        class="list-group-item list-group-item-action"
+        routerLink="/account"
+        routerLinkActive="active"
+        (click)="closeSidebar()"
+      >
+        🏦 Accounts
+      </a>
+
+      <a
+        class="list-group-item list-group-item-action"
+        routerLink="/financial"
+        routerLinkActive="active"
+        (click)="closeSidebar()"
+      >
+        💸 Transactions
+      </a>
+
+      <a
+        class="list-group-item list-group-item-action"
+        routerLink="/report"
+        routerLinkActive="active"
+        (click)="closeSidebar()"
+      >
+        📄 Reports
+      </a>
+
+      <a
+        class="list-group-item list-group-item-action"
+        routerLink="/settings"
+        routerLinkActive="active"
+        (click)="closeSidebar()"
+      >
+        ⚙️ Settings
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>

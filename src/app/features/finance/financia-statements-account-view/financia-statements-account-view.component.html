@@ -1,0 +1,56 @@
+<div class="fs-page">
+  <main class="fs-content">
+
+    <!-- ✅ Sticky summary bar -->
+    <section class="fs-summary fs-summary-sticky">
+      <div class="summary-item">
+        <span class="label">Total Savings :</span>
+        <span class="value">{{ totalSavings | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="summary-item">
+        <span class="label">Expense :</span>
+        <span class="value">{{ totalExpense | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="summary-item">
+        <span class="label">Income :</span>
+        <span class="value">{{ totalIncome | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="summary-actions" *ngIf="isEditMode">
+        <button type="button" class="btn-outline" (click)="addNewRow()">+ Add Row</button>
+        <button type="button" class="btn-outline" (click)="cancelEdit()">Cancel</button>
+        <button type="button" class="btn-primary" (click)="save()">Save</button>
+      </div>
+
+      <div class="summary-actions" *ngIf="!isEditMode">
+        <button type="button" class="btn-outline" (click)="enableEdit()">Edit</button>
+      </div>
+    </section>
+
+
+    <section class="fs-table-area">
+     <app-table-view
+  *ngIf="!isEditMode"
+  [columns]="columns"
+  [rows]="rows"
+  mode="view"
+  [deletingId]="deletingId"
+  (deleteRow)="onDeleteRow($event)"
+></app-table-view>
+
+<app-table-view
+  *ngIf="isEditMode"
+  [columns]="columns"
+  [rows]="editRows"
+  mode="edit"
+  [deletingId]="deletingId"
+  (deleteRow)="onDeleteRow($event)"
+  (rowsChange)="editRows = $event"
+></app-table-view>
+
+    </section>
+
+  </main>
+</div>

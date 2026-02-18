@@ -50,6 +50,8 @@ For end-to-end (e2e) testing, run:
 
 ```bash
 ng e2e
+
+npx ng g c app-modal --standalone --type=component
 ```
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.

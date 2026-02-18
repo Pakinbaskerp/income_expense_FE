@@ -1,0 +1,296 @@
+/* =========================
+   Accounts Page – FULL CSS
+   Clean • Light • No Scrollbar
+   ========================= */
+
+/* ===== Page ===== */
+.accounts-page {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-sizing: border-box;
+
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  font-weight: 400;
+  color: #111827;
+}
+
+/* ===== Header ===== */
+.accounts-header {
+  flex: 0 0 auto;
+  padding: 24px 24px 16px 32px;
+}
+
+.accounts-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+/* ===== Scroll Area (scroll works, scrollbar hidden) ===== */
+.accounts-list-wrapper {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 32px 110px;
+  box-sizing: border-box;
+
+  /* Firefox */
+  scrollbar-width: none;
+
+  /* IE / old Edge */
+  -ms-overflow-style: none;
+}
+
+/* Chrome / Edge / Safari */
+.accounts-list-wrapper::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* ===== Empty state ===== */
+.empty-state {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ===== Account Card ===== */
+.account-card {
+  border: 1.5px solid #111827;
+  border-radius: 20px;
+  padding: 16px 24px;
+  background: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* top row */
+.account-card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* account name */
+.account-name {
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+  text-transform: lowercase;
+}
+
+/* amount */
+.account-amount {
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* bottom row */
+.account-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* toggle label */
+.calc-toggle ::ng-deep .mdc-form-field > label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #111827;
+}
+
+/* delete button */
+.delete-btn {
+  text-transform: lowercase;
+  font-weight: 500;
+}
+
+/* ===== Sticky Footer ===== */
+.accounts-footer {
+  flex: 0 0 auto;
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 32px;
+  border-top: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.footer-spacer {
+  flex: 1;
+}
+
+.add-btn {
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.total-label {
+  font-weight: 500;
+}
+
+.total-value {
+  font-weight: 600;
+}
+
+/* =========================
+   MODAL (Add Account)
+   ========================= */
+
+/* overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.35);
+  backdrop-filter: blur(2px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 1000;
+}
+
+/* modal card */
+.modal-card {
+  width: min(720px, 92vw);
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1.5px solid #111827;
+  box-shadow: 0 20px 40px rgba(17, 24, 39, 0.18);
+  overflow: hidden;
+}
+
+/* header */
+.modal-header {
+  padding: 22px 26px 10px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* body */
+.modal-content {
+  padding: 10px 26px 18px;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px 16px;
+  align-items: center;
+}
+
+.modal-label {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* inputs */
+.modal-input {
+  height: 36px;
+  width: 100%;
+  border: 1.5px solid #9ca3af;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.modal-input:focus {
+  border-color: #111827;
+  box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.12);
+}
+
+/* checkbox */
+.modal-check {
+  width: 16px;
+  height: 16px;
+  accent-color: #7c3aed;
+}
+
+/* footer buttons */
+.modal-footer {
+  padding: 16px 26px 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.modal-btn-cancel {
+  border: 1.5px solid #111827;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.modal-btn-confirm {
+  border: 1.5px solid #111827;
+  background: #111827;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 10px 26px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-btn-cancel:hover {
+  background: #f3f4f6;
+}
+
+.modal-btn-confirm:hover {
+  opacity: 0.92;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 576px) {
+  .accounts-header {
+    padding: 18px 16px 10px;
+  }
+
+  .accounts-list-wrapper {
+    padding: 12px 16px 110px;
+  }
+
+  .accounts-footer {
+    padding: 12px 16px;
+  }
+
+  .account-card {
+    padding: 14px 16px;
+  }
+
+  .account-name {
+    font-size: 1.2rem;
+  }
+
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-footer {
+    justify-content: center;
+  }
+}
